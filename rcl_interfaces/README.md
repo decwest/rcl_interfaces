@@ -37,7 +37,7 @@ The ROS API for a node will be as follows inside the node's namespace.
  * `list_loggers`: `ListLoggers`
   * List registered logger names matching this node's logger name and dot-separated descendants.
     The filter uses the node's actual logger name, including namespace and remapping.
-    It does not track node ownership; names are retained until logging shutdown.
+    It selects by name only, and names stay registered for the rest of the process.
  * `set_logger_levels`: `SetLoggerLevels`
   * Set the logger levels of nodes which are in the same process space.
 

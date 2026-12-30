@@ -1,9 +1,11 @@
-# List registered logger names in the serving node's logger-name hierarchy.
-# The base is the node's actual logger name, including its namespace and remapping.
+# List the logger names registered in this process that are in the hierarchy of
+# the serving node's logger: the node's logger name itself, and the names below it,
+# separated by '.'.
+# The node's logger name includes its namespace and any remapping.
 # No request fields are needed.
 ---
-# Sorted, unique registered names in this process that equal the base or are its
-# dot-separated descendants. This is a name filter, not a record of node ownership.
-# Names remain listed after logger destruction, until logging is shut down.
-# Configuring a severity or emitting a log alone does not register a name.
+# The registered names, sorted and without duplicates.
+# This selects by name only; it does not tell which node created a logger.
+# A name stays registered for the rest of the process, even after its logger is destroyed.
+# Neither setting the level of a name nor logging with it registers the name.
 string[] names
